@@ -1,0 +1,17 @@
+services:
+  blogger:
+    build:
+      context: .
+      dockerfile: Containerfile
+    volumes:
+      - ./credentials.json:/credentials.json:ro
+      - ./token.json:/token.json
+    command: ["-action", "list"]
+
+  blogger-sa:
+    build:
+      context: .
+      dockerfile: Containerfile
+    volumes:
+      - ./service-account.json:/service-account.json:ro
+    command: ["-action", "list"]
